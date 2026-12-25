@@ -33,6 +33,99 @@ mlops-and-ai-lab/
 
 ---
 
+## Getting Started
+
+Clone the repository and run any of the self-contained examples. Each example has its own pinned `requirements.txt` — install it inside a virtual environment before running.
+
+```bash
+git clone https://github.com/AnastasiadisXaris/mlops-and-ai-lab.git
+cd mlops-and-ai-lab
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+```
+
+### 1. Model serving (FastAPI)
+
+```bash
+cd mlops/examples/serving
+pip install -r requirements.txt
+uvicorn app:app --reload --port 8000
+```
+
+Then, in another terminal:
+
+```bash
+curl http://localhost:8000/health
+curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d '{"features": [5.1, 3.5, 1.4, 0.2]}'
+pytest test_app.py -v
+```
+
+Endpoints: `GET /health`, `GET /model-info`, `POST /predict`. Optional environment variable: `MLFLOW_TRACKING_URI`.
+
+### 2. Experiment tracking (MLflow)
+
+```bash
+cd mlops/examples/tracking
+pip install -r requirements.txt
+python train_and_track.py
+mlflow ui --port 5000
+```
+
+Trains a RandomForest on the Iris dataset and logs parameters, metrics and the model to MLflow. Open <http://localhost:5000> to inspect the run.
+
+### 3. Monitoring & drift detection
+
+```bash
+cd mlops/examples/monitoring
+pip install -r requirements.txt
+python detect_drift.py
+pytest test_detect_drift.py -v
+```
+
+PSI/KL drift detection on synthetic data.
+
+### 4. RAG pipeline (FAISS + LLM)
+
+Requires an Anthropic or OpenAI API key for the generation step.
+
+```bash
+cd llms/examples/rag
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY=...
+python rag_pipeline.py
+pytest test_rag_pipeline.py -v
+```
+
+FAISS retrieval with sentence-transformers embeddings, generation via Anthropic/OpenAI.
+
+### 5. Full local stack (Docker Compose)
+
+Requires Docker. Brings up the API, MLflow, PostgreSQL, Redis, Prometheus and Grafana:
+
+```bash
+cd devops/docker
+docker compose up -d
+docker compose ps
+docker compose down
+```
+
+| Service | Port |
+|---|---|
+| API | 8000 |
+| MLflow | 5000 |
+| PostgreSQL | 5432 |
+| Redis | 6379 |
+| Prometheus | 9090 |
+| Grafana | 3000 |
+
+> Note: `devops/docker/Dockerfile.api` currently expects an `app/` package layout (`app.main:app`), while the serving example above is a single module (`app:app`). Aligning the two is on the roadmap.
+
+### Tests & CI
+
+GitHub Actions runs markdown/YAML lint, link checking, Ruff, and the example test suites (serving, monitoring, RAG, datasets) on every push. Locally, run each example's tests from its folder as shown above.
+
+---
+
 ## ⚙️ MLOps
 
 End-to-end machine learning lifecycle management.
@@ -140,6 +233,41 @@ Structured academic research infrastructure for literature reviews, systematic r
 Project architectures and implementation roadmaps across: AI apps · ML pipelines · LLM projects · RAG systems · Recommendation systems · SaaS platforms · Research prototypes.
 
 → [`projects/`](./projects/)
+
+---
+
+## Roadmap
+
+This lab grows in the open. Checked items are implemented and runnable; unchecked items are planned — the folder structure already reserves a place for them.
+
+### Implemented
+
+- [x] FastAPI model serving example with tests
+- [x] MLflow experiment tracking example
+- [x] Drift detection (PSI/KL) example with tests
+- [x] RAG pipeline (FAISS + sentence-transformers + LLM) with tests
+- [x] Docker Compose stack: API, MLflow, PostgreSQL, Redis, Prometheus, Grafana
+- [x] CI: lint, link check, Ruff, example tests
+
+### Next
+
+- [ ] One end-to-end project wiring the pieces together: train → track (MLflow) → serve (FastAPI) → monitor (drift/Prometheus)
+- [ ] Align `Dockerfile.api` with the serving example layout and add a Docker build job to CI
+- [ ] `requirements.txt` and run instructions for `datasets/scripts`, plus tests for the dataset and tracking scripts
+- [ ] Root `pyproject.toml` / `Makefile` for one-command setup and tests
+
+### Planned
+
+- [ ] Kubernetes manifests / Helm chart for the serving API
+- [ ] Infrastructure as code: Terraform, Ansible
+- [ ] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
+- [ ] Orchestration example: Airflow or Prefect pipeline
+- [ ] Data versioning with DVC
+- [ ] Marketing AI examples
+
+### Status note
+
+Some areas of this repository (Django, Kubernetes, Terraform, Ansible, orchestration) are currently documented plans with reserved folder structure, not runnable code. The Core Stack table describes the target stack of the lab; the roadmap above tracks what is actually implemented.
 
 ---
 
