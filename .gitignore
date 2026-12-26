@@ -292,3 +292,8 @@ prometheus-data/
 *.crt
 secrets/
 credentials/
+
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
