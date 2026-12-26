@@ -3,5 +3,6 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
-commonLabels:
-  app.kubernetes.io/part-of: mlops-and-ai-lab
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: mlops-and-ai-lab
