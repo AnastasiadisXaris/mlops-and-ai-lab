@@ -1,0 +1,6 @@
+apiVersion: v2
+name: mlops-api
+description: Helm chart for the end-to-end MLOps API
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
