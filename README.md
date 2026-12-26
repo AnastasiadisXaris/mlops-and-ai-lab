@@ -259,6 +259,7 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
 - [x] Orchestration example: Prefect pipeline (train, evaluate, drift check)
 - [x] Data versioning with DVC
+- [x] Marketing AI example: churn prediction with risk segments
 
 ### Next
 
@@ -266,7 +267,7 @@ Nothing queued — see Planned below.
 
 ### Planned
 
-- [ ] Marketing AI examples
+Nothing planned yet — roadmap complete.
 
 ### Status note
 
