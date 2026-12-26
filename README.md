@@ -248,10 +248,10 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] RAG pipeline (FAISS + sentence-transformers + LLM) with tests
 - [x] Docker Compose stack: API, MLflow, PostgreSQL, Redis, Prometheus, Grafana
 - [x] CI: lint, link check, Ruff, example tests
+- [x] End-to-end project wiring the pieces together: train → track (MLflow) → serve (FastAPI) → monitor (drift/Prometheus) — see projects/end-to-end-mlops
 
 ### Next
 
-- [ ] One end-to-end project wiring the pieces together: train → track (MLflow) → serve (FastAPI) → monitor (drift/Prometheus)
 - [ ] Align `Dockerfile.api` with the serving example layout and add a Docker build job to CI
 - [ ] `requirements.txt` and run instructions for `datasets/scripts`, plus tests for the dataset and tracking scripts
 - [ ] Root `pyproject.toml` / `Makefile` for one-command setup and tests
