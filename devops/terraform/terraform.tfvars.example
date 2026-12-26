@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars and adjust. Never commit real secrets.
+postgres_password = "change-me"
+mlflow_port       = 5000
+postgres_port     = 5432
