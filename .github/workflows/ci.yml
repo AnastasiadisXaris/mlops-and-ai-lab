@@ -121,7 +121,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install pandas scikit-learn numpy pandera pyarrow
+        run: pip install -r datasets/scripts/requirements.txt numpy pandera pyarrow
 
       - name: Generate synthetic datasets
         run: python datasets/synthetic/generate_synthetic.py
@@ -142,6 +142,9 @@ jobs:
           python datasets/scripts/splitting/split_train_val_test.py \
             --input datasets/processed/marketing/consumer-conjoint-cleaned-v1.parquet \
             --strategy stratified
+
+      - name: Run dataset script tests
+        run: pytest datasets/scripts/tests/ -v
 
   # ─────────────────────────────────────────
   # Docker build validation
