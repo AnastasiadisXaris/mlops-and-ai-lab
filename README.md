@@ -44,6 +44,8 @@ python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 ```
 
+Or use the Makefile shortcuts from the repository root: `make install`, `make test`, `make lint`, `make docker-build`.
+
 ### 1. Model serving (FastAPI)
 
 ```bash
@@ -249,10 +251,11 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] End-to-end project wiring the pieces together: train → track (MLflow) → serve (FastAPI) → monitor (drift/Prometheus) — see projects/end-to-end-mlops
 - [x] Dockerfile.api aligned with the end-to-end project layout; Docker build job in CI
 - [x] requirements.txt, run instructions and tests for datasets/scripts
+- [x] Root pyproject.toml and Makefile for one-command setup and tests
 
 ### Next
 
-- [ ] Root `pyproject.toml` / `Makefile` for one-command setup and tests
+Nothing queued — see Planned below.
 
 ### Planned
 
