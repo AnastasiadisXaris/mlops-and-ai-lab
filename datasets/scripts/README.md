@@ -4,6 +4,18 @@
 
 This folder stores Python scripts for dataset ingestion, cleaning, preprocessing, validation, feature engineering, and export. Scripts here are the executable layer of the data pipeline — reproducible, versioned, and documented.
 
+## Install
+
+```bash
+pip install -r datasets/scripts/requirements.txt
+```
+
+## Tests
+
+```bash
+pytest datasets/scripts/tests/ -v
+```
+
 ---
 
 ## Naming Convention
