@@ -217,5 +217,18 @@ jobs:
           terraform init -backend=false
           terraform validate
 
+  validate-ansible:
+    name: Validate Ansible Playbook
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ansible and collections
+        run: |
+          pip install ansible-core
+          ansible-galaxy collection install -r devops/ansible/requirements.yml
+      - name: Syntax check
+        run: ansible-playbook -i devops/ansible/inventory.ini devops/ansible/playbook.yml --syntax-check
+
+
 
 
