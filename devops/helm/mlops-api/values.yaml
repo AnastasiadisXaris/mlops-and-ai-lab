@@ -1,0 +1,21 @@
+replicaCount: 2
+
+image:
+  repository: mlops-api
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+env:
+  MLFLOW_TRACKING_URI: "http://mlflow:5000"
+
+resources:
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+  limits:
+    cpu: "500m"
+    memory: "1Gi"
