@@ -4,7 +4,6 @@ import importlib.util
 from pathlib import Path
 
 import pandas as pd
-import pytest
 
 SCRIPTS = Path(__file__).parent.parent
 
@@ -20,37 +19,38 @@ cleaning = load_module("clean_consumer_conjoint", "cleaning/clean_consumer_conjo
 splitting = load_module("split_train_val_test", "splitting/split_train_val_test.py")
 
 
-@pytest.fixture
-def sample_df() -> pd.DataFrame:
+def sample_df(rows: int = 20) -> pd.DataFrame:
     return pd.DataFrame(
         {
-            "price": [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-            "quality": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-            "brand": ["A", "B"] * 5,
-            "choice": [0, 1] * 5,
+            "respondent_id": range(rows),
+            "task_id": [1] * rows,
+            "price_level": [3] * rows,
+            "quality": [4] * rows,
+            "delivery_days": [3] * rows,
+            "brand": ["A", "B"] * (rows // 2),
+            "utility_score": [0.5] * rows,
+            "purchase_intent": [0, 1] * (rows // 2),
         }
     )
 
 
-def test_clean_dataset(sample_df):
-    cleaned = cleaning.clean_dataset(sample_df)
-    assert len(cleaned) == len(sample_df)
-    assert "choice" in cleaned.columns
-    assert cleaned.isna().sum().sum() == 0
+def test_clean_keeps_valid_rows():
+    cleaned = cleaning.clean(sample_df())
+    assert len(cleaned) == 20
+    assert "brand_encoded" in cleaned.columns
 
 
-def test_clean_dataset_drops_columns(sample_df):
-    cleaned = cleaning.clean_dataset(sample_df, drop_cols=["quality"])
-    assert "quality" not in cleaned.columns
+def test_clean_drops_duplicates_and_out_of_range():
+    df = sample_df()
+    df.loc[1] = df.loc[0]  # duplicate respondent/task
+    df.loc[2, "price_level"] = 99  # out of range
+    cleaned = cleaning.clean(df)
+    assert len(cleaned) == 18
 
 
-def test_split_dataset_sizes(sample_df):
-    train, val, test = splitting.split_dataset(sample_df)
-    assert len(train) + len(val) + len(test) == len(sample_df)
-    assert len(test) == 2
-    assert len(val) == 1
-
-
-def test_split_dataset_invalid_sizes(sample_df):
-    with pytest.raises(ValueError):
-        splitting.split_dataset(sample_df, test_size=0.6, val_size=0.5)
+def test_stratified_split_sizes():
+    train, val, test = splitting.stratified_split(
+        sample_df(), target="purchase_intent", train_ratio=0.7, val_ratio=0.15, seed=42
+    )
+    assert len(train) + len(val) + len(test) == 20
+    assert len(train) == 14
