@@ -229,6 +229,24 @@ jobs:
       - name: Syntax check
         run: ansible-playbook -i devops/ansible/inventory.ini devops/ansible/playbook.yml --syntax-check
 
+  test-django:
+    name: Test Django SaaS Example
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: django/saas-example
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py test
+        env:
+          CELERY_TASK_ALWAYS_EAGER: "1"
+
+
 
 
 
