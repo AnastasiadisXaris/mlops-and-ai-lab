@@ -257,6 +257,7 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Infrastructure as code example: Terraform
 - [x] Ansible playbook example
 - [x] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
+- [x] Orchestration example: Prefect pipeline (train, evaluate, drift check)
 
 ### Next
 
@@ -264,7 +265,6 @@ Nothing queued — see Planned below.
 
 ### Planned
 
-- [ ] Orchestration example: Airflow or Prefect pipeline
 - [ ] Data versioning with DVC
 - [ ] Marketing AI examples
 
