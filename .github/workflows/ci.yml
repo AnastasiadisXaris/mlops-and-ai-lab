@@ -204,4 +204,18 @@ jobs:
           helm template mlops-api devops/helm/mlops-api > /tmp/helm-rendered.yaml
           python3 -c "import yaml; docs=list(yaml.safe_load_all(open('/tmp/helm-rendered.yaml'))); print('helm manifests ok:', [d['kind'] for d in docs])"
 
+  validate-terraform:
+    name: Validate Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format, init and validate
+        working-directory: devops/terraform
+        run: |
+          terraform fmt -check
+          terraform init -backend=false
+          terraform validate
+
+
 
