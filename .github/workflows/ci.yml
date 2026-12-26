@@ -196,4 +196,12 @@ jobs:
         run: pip install pyyaml
       - name: Validate manifests (client dry-run)
         run: kubectl kustomize devops/kubernetes/ > /tmp/rendered.yaml && python3 -c "import yaml,sys; docs=list(yaml.safe_load_all(open('/tmp/rendered.yaml'))); assert len(docs)>=2; print('manifests ok:', [d['kind'] for d in docs])"
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+      - name: Lint and render Helm chart
+        run: |
+          helm lint devops/helm/mlops-api
+          helm template mlops-api devops/helm/mlops-api > /tmp/helm-rendered.yaml
+          python3 -c "import yaml; docs=list(yaml.safe_load_all(open('/tmp/helm-rendered.yaml'))); print('helm manifests ok:', [d['kind'] for d in docs])"
+
 
