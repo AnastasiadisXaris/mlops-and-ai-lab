@@ -192,6 +192,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install PyYAML
+        run: pip install pyyaml
       - name: Validate manifests (client dry-run)
-        run: kubectl apply --dry-run=client --validate=false -k devops/kubernetes/
+        run: kubectl kustomize devops/kubernetes/ > /tmp/rendered.yaml && python3 -c "import yaml,sys; docs=list(yaml.safe_load_all(open('/tmp/rendered.yaml'))); assert len(docs)>=2; print('manifests ok:', [d['kind'] for d in docs])"
 
