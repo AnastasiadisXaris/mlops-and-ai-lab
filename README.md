@@ -252,7 +252,8 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Dockerfile.api aligned with the end-to-end project layout; Docker build job in CI
 - [x] requirements.txt, run instructions and tests for datasets/scripts
 - [x] Root pyproject.toml and Makefile for one-command setup and tests
-- [x] Kubernetes manifests for the serving API (Helm chart still planned)
+- [x] Kubernetes manifests for the serving API
+- [x] Helm chart for the serving API
 
 ### Next
 
@@ -260,7 +261,6 @@ Nothing queued — see Planned below.
 
 ### Planned
 
-- [ ] Helm chart for the serving API
 - [ ] Infrastructure as code: Terraform, Ansible
 - [ ] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
 - [ ] Orchestration example: Airflow or Prefect pipeline
