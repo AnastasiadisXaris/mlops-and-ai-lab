@@ -1,0 +1,12 @@
+[project]
+name = "mlops-and-ai-lab"
+version = "0.1.0"
+description = "Personal ecosystem for MLOps, AI Engineering, DevOps, Research and SaaS Architecture"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["projects/end-to-end-mlops/tests", "datasets/scripts/tests"]
