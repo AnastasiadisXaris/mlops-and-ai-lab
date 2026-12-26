@@ -254,7 +254,8 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Root pyproject.toml and Makefile for one-command setup and tests
 - [x] Kubernetes manifests for the serving API
 - [x] Helm chart for the serving API
-- [x] Infrastructure as code example: Terraform (Ansible still planned)
+- [x] Infrastructure as code example: Terraform
+- [x] Ansible playbook example
 
 ### Next
 
@@ -262,7 +263,6 @@ Nothing queued — see Planned below.
 
 ### Planned
 
-- [ ] Ansible playbook example
 - [ ] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
 - [ ] Orchestration example: Airflow or Prefect pipeline
 - [ ] Data versioning with DVC
