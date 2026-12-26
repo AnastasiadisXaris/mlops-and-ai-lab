@@ -118,8 +118,6 @@ docker compose down
 | Prometheus | 9090 |
 | Grafana | 3000 |
 
-> Note: `devops/docker/Dockerfile.api` currently expects an `app/` package layout (`app.main:app`), while the serving example above is a single module (`app:app`). Aligning the two is on the roadmap.
-
 ### Tests & CI
 
 GitHub Actions runs markdown/YAML lint, link checking, Ruff, and the example test suites (serving, monitoring, RAG, datasets) on every push. Locally, run each example's tests from its folder as shown above.
@@ -249,10 +247,10 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Docker Compose stack: API, MLflow, PostgreSQL, Redis, Prometheus, Grafana
 - [x] CI: lint, link check, Ruff, example tests
 - [x] End-to-end project wiring the pieces together: train → track (MLflow) → serve (FastAPI) → monitor (drift/Prometheus) — see projects/end-to-end-mlops
+- [x] Dockerfile.api aligned with the end-to-end project layout; Docker build job in CI
 
 ### Next
 
-- [ ] Align `Dockerfile.api` with the serving example layout and add a Docker build job to CI
 - [ ] `requirements.txt` and run instructions for `datasets/scripts`, plus tests for the dataset and tracking scripts
 - [ ] Root `pyproject.toml` / `Makefile` for one-command setup and tests
 
