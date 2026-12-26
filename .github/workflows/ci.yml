@@ -170,7 +170,7 @@ jobs:
           curl --fail http://localhost:8000/health || (docker logs mlops-api-test && exit 1)
           docker stop mlops-api-test
           docker rm mlops-api-test
-    test-end-to-end:
+      test-end-to-end:
     name: Test End-to-End Project
     runs-on: ubuntu-latest
     steps:
