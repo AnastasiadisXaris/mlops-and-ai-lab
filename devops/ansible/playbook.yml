@@ -1,0 +1,37 @@
+---
+- name: Deploy the MLOps API container
+  hosts: local
+  gather_facts: false
+  vars:
+    api_image: mlops-api:latest
+    api_container: mlops-api
+    api_port: 8000
+    mlflow_tracking_uri: "http://mlflow:5000"
+    docker_network: mlops-network
+  tasks:
+    - name: Ensure Docker network exists
+      community.docker.docker_network:
+        name: "{{ docker_network }}"
+        state: present
+
+    - name: Run the API container
+      community.docker.docker_container:
+        name: "{{ api_container }}"
+        image: "{{ api_image }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ api_port }}:8000"
+        env:
+          MLFLOW_TRACKING_URI: "{{ mlflow_tracking_uri }}"
+        networks:
+          - name: "{{ docker_network }}"
+
+    - name: Wait for the API health endpoint
+      ansible.builtin.uri:
+        url: "http://localhost:{{ api_port }}/health"
+        status_code: 200
+      register: health
+      retries: 12
+      delay: 5
+      until: health.status == 200
