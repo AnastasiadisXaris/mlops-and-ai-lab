@@ -256,6 +256,7 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Helm chart for the serving API
 - [x] Infrastructure as code example: Terraform
 - [x] Ansible playbook example
+- [x] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
 
 ### Next
 
@@ -263,7 +264,6 @@ Nothing queued — see Planned below.
 
 ### Planned
 
-- [ ] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
 - [ ] Orchestration example: Airflow or Prefect pipeline
 - [ ] Data versioning with DVC
 - [ ] Marketing AI examples
