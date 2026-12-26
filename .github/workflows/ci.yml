@@ -282,3 +282,18 @@ jobs:
           dvc repro
           dvc metrics show
           cat metrics.json
+
+
+  test-marketing-ai:
+    name: Test Marketing AI Example
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: marketing-ai/churn-prediction
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest test_churn.py -v
