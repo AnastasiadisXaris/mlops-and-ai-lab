@@ -258,6 +258,7 @@ This lab grows in the open. Checked items are implemented and runnable; unchecke
 - [x] Ansible playbook example
 - [x] Django & SaaS backend example (DRF, PostgreSQL, Redis, Celery)
 - [x] Orchestration example: Prefect pipeline (train, evaluate, drift check)
+- [x] Data versioning with DVC
 
 ### Next
 
@@ -265,7 +266,6 @@ Nothing queued — see Planned below.
 
 ### Planned
 
-- [ ] Data versioning with DVC
 - [ ] Marketing AI examples
 
 ### Status note
