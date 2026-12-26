@@ -1,24 +1,31 @@
-# Terraform
+# Terraform Example — Local MLOps Stack
 
-## Purpose
+Infrastructure as code for the local MLflow + PostgreSQL stack,
+using the Docker provider. No cloud account or cost: everything
+runs on your machine, mirroring `devops/docker/docker-compose.yml`
+but declared as Terraform resources.
 
-Infrastructure as Code using Terraform.
+## Usage
 
----
+```bash
+cd devops/terraform
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform plan
+terraform apply
+```
 
-# Topics
+MLflow UI: http://localhost:5000
 
-- cloud provisioning
-- networking
-- Kubernetes infrastructure
-- storage
-- IAM
+## Destroy
 
----
+```bash
+terraform destroy
+```
 
-# Best Practices
+## Notes
 
-- modular infrastructure
-- remote state
-- reusable modules
-- environment separation
+- State is local (`terraform.tfstate`) and git-ignored.
+- Real secrets belong in `terraform.tfvars`, never in git.
+- The same structure maps to a cloud provider later: replace the
+  Docker resources with managed database / container services.
